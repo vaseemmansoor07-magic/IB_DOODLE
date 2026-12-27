@@ -102,12 +102,20 @@ body.ny #game.g-maze:before{background:linear-gradient(#ffffff10 1px,#0000 1px) 
 #game:after,.comet{display:none}
 @keyframes gshift{50%{background-position:100% 100%}}@keyframes gdrift{to{background-position:0 56px}}@keyframes gdrift2{to{background-position:40px 40px,40px 40px}}
 #game button{min-height:44px}#lb,#panel{overflow-x:auto}@media(max-width:600px){td{padding:4px 2px;font-size:.8rem}}
+.cd{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px;text-align:center;color:var(--ink)}
+.cd small{font:700 .95rem 'Baloo 2',sans-serif;letter-spacing:.04em;opacity:.85}
+.cd .u{display:flex;gap:8px}.cd .u div{min-width:58px;padding:6px 8px;border-radius:12px;background:#fff;box-shadow:0 6px 16px #0002;border:2px solid var(--b)}
+.cd .u b{display:block;font:800 1.6rem/1 'Baloo 2',sans-serif;color:var(--a)}.cd .u i{font:normal .7rem Nunito;color:#3d0f1e}
+.cd .none{padding:8px 18px;border-radius:99px;background:#fff;box-shadow:0 6px 16px #0002;font-weight:700;color:#3d0f1e}
+.ny .cd{display:none}body:not(.ny) #big{width:min(94vw,1000px,calc((100svh - 300px)*1.8))}
+@media(max-width:600px){.cd .u div{min-width:48px}.cd .u b{font-size:1.3rem}}
+#clr{background:#b3261e!important;color:#fff!important;margin:6px 0}
 </style></head><body>
 <div id="bg"></div><div id="rings"></div><div id="glow"></div><canvas id="nyc"></canvas><div id="lan"></div><div id="home" class="full"><img src="club.png" alt="iTech Broadcast logo" width="190"><h1>iTech Broadcast</h1><button data-go="user">User</button><button data-go="admin">Admin</button><div class="drift"></div></div>
 
 <main id="user" hidden>
 <header><img class="chip" src="college.png" alt="PSG iTech logo"><div id="mini" class="art"></div><img src="club.png" alt=""><button data-go="home">Exit</button></header>
-<div class="full"><button id="ck" title="Light a cracker" aria-label="Light a cracker">🎆</button><div id="year" class="year" role="img" aria-label="2027"><b>2</b><b>0</b><b>2</b><span class="slot"><span class="six"><b>6</b></span><span class="sev"><b>7</b></span></span></div><div id="big" class="art" role="img" aria-label="iTech Broadcast"></div><h2 id="greet" hidden>Merry Christmas!</h2></div>
+<div class="full"><button id="ck" title="Light a cracker" aria-label="Light a cracker">🎆</button><div id="year" class="year" role="img" aria-label="2027"><b>2</b><b>0</b><b>2</b><span class="slot"><span class="six"><b>6</b></span><span class="sev"><b>7</b></span></span></div><div id="big" class="art" role="img" aria-label="iTech Broadcast"></div><div id="cd" class="cd" hidden></div><h2 id="greet" hidden>Merry Christmas!</h2></div>
 <section id="play" hidden><h2>New Year Arcade</h2><input id="pn" placeholder="Name with initial" maxlength="40"><input id="pd" placeholder="Department" maxlength="40"><select id="py"><option value="1">1st year</option><option value="2">2nd year</option><option value="3">3rd year</option><option value="4">4th year</option></select>
 <label><input type="checkbox" id="ok" style="width:auto"> Show my name, department and year on the public leaderboard</label>
 <div class="grid"><div class="card"><h3>🎆 Catch the 2027</h3><p>Catch stars, clocks and 2027 symbols in your basket for 60 seconds. Golden stars give +50, but avoid the ❌.</p><button id="g1">Play</button></div><div class="card"><h3>🌌 Midnight Maze</h3><p>Collect the stars and reach the exit through 5 mazes in 3 minutes.</p><button id="g2">Play</button></div></div></section>
@@ -131,7 +139,7 @@ body.ny #game.g-maze:before{background:linear-gradient(#ffffff10 1px,#0000 1px) 
 <div id="change" hidden><h2>Set a new password</h2><input id="n1" type="password" placeholder="New password (10+ characters)"><input id="n2" type="password" placeholder="Confirm password"><button id="save">Save password</button></div>
 <div id="panel" hidden><button id="out">Log out</button><h2>Theme control</h2><select id="mode"><option value="auto">Automatic by dates</option><option value="standard">Force standard</option><option value="newyear">Force New Year</option></select>
 <label>New Year starts<input id="from" type="datetime-local"></label><label>New Year ends (standard theme returns 24 hours later)<input id="to" type="datetime-local"></label><button id="apply">Save theme</button>
-<h2>Suggestions</h2><table id="sugs"></table><h2>Game entries</h2><table id="runs"></table></div>
+<h2>Suggestions</h2><table id="sugs"></table><h2>Game entries</h2><button id="clr">Delete ALL game entries</button><table id="runs"></table></div>
 <p id="am" role="alert"></p></section></main>
 <div id="game" hidden></div><canvas id="fx"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -193,6 +201,11 @@ rockets.forEach(r=>r.draw());bursts.forEach(b=>b.draw());
 confetti.forEach(c=>{ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.rot);ctx.globalAlpha=c.alpha;ctx.fillStyle=c.color;ctx.shadowBlur=M?0:5;ctx.shadowColor=c.color;const f=Math.max(.7,Math.abs(Math.cos(c.rot*1.7+c.phase))*c.w);ctx.fillRect(-f/2,-c.h/2,f,c.h);ctx.restore()});ctx.globalAlpha=1;ctx.shadowBlur=0}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;if(document.body.classList.contains('ny')&&$('#game').hidden){update(dt);render()}requestAnimationFrame(frame)}
 resize();[350,1100,1900].forEach(t=>setTimeout(()=>rockets.push(new Rocket()),t));requestAnimationFrame(frame)})();
+function cdTick(){if(document.body.classList.contains('ny'))return;const c=$('#cd'),n=Date.now(),s=cfg.starts?Date.parse(cfg.starts):0,m=new URLSearchParams(location.search).get('theme')||cfg.mode,ms=s-n;
+if(m==='auto'&&s&&ms>0&&ms<=6048e5){const v=[[Math.floor(ms/864e5),'days'],[Math.floor(ms%864e5/36e5),'hours'],[Math.floor(ms%36e5/6e4),'min'],[Math.floor(ms%6e4/1e3),'sec']];
+c.innerHTML='<small>Next event begins in</small><div class="u">'+v.map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><i>${x[1]}</i></div>`).join('')+'</div>'}
+else{c.innerHTML='<div class="none">No event ahead this week</div>';if(m==='auto'&&s&&ms<=0)theme()}c.hidden=false}
+setInterval(cdTick,1000);cdTick();
 function leave(){S.x=1;G.hidden=true;document.body.style.overflow='';onkeydown=null;board()}
 async function finish(g,id,sc,t0){const secs=Math.round((Date.now()-t0)/1000),e=scene(g==='catch'?'Time’s up!':'Midnight Maze result');el('p',`Score ${sc} in ${secs}s`,e);const rk=el('p','',e);el('button','Back to the portal',e).onclick=leave;
 if(id){const{data,error}=await db.rpc('finish_run',{run:id,pts:sc});rk.textContent=error?'Your score could not be saved.':'Your position: '+data;$('#mine').textContent=rk.textContent}}
@@ -240,6 +253,7 @@ const{data:a}=await db.from('admins').select().eq('uid',data.user.id).single();i
 $('#save').onclick=async()=>{const p=$('#n1').value;if(p.length<10||p!==$('#n2').value)return msg('Use 10+ characters and make both match.');
 let{error}=await db.auth.updateUser({password:p});if(!error)({error}=await db.rpc('mark_changed'));if(error)return msg(error.message);msg('Password saved.');panel()};
 $('#apply').onclick=async()=>{const{error}=await db.from('settings').update({mode:$('#mode').value,starts:$('#from').value+'+05:30',ends:$('#to').value+'+05:30'}).eq('id',1);msg(error?error.message:'Theme saved.');if(!error){cfg=(await db.from('settings').select().single()).data;theme()}};
+$('#clr').onclick=async()=>{if(!confirm('Delete ALL game entries? This cannot be undone.'))return;const{error}=await db.from('runs').delete().not('id','is',null);msg(error?error.message:'All game entries deleted.');if(!error)panel()};
 $('#out').onclick=async()=>{await db.auth.signOut();step('login');go('home')};
 const C=$('#fx'),X=C.getContext('2d');let R=[],P=[];
 function launch(){const b=$('#ck').getBoundingClientRect();R.push({x:b.x+b.width/2,y:b.y,ty:C.height*(.12+Math.random()*.3),h:Math.random()*360})}
