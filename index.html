@@ -110,6 +110,15 @@ body.ny #game.g-maze:before{background:linear-gradient(#ffffff10 1px,#0000 1px) 
 .ny .cd{display:none}body:not(.ny) #big{width:min(94vw,1000px,calc((100svh - 300px)*1.8))}
 @media(max-width:600px){.cd .u div{min-width:48px}.cd .u b{font-size:1.3rem}}
 #clr{background:#b3261e!important;color:#fff!important;margin:6px 0}
+header .chip{background:none!important;padding:0!important;border-radius:0!important}
+#jb{position:fixed;left:14px;bottom:14px;z-index:22;width:66px;height:66px;border-radius:50%;padding:0;background:#fff;border:3px solid #ff4f78;box-shadow:0 8px 22px #0005;overflow:hidden;animation:jp 2.4s infinite}
+#jb img{width:100%;height:100%;object-fit:cover}@keyframes jp{50%{box-shadow:0 0 0 10px #ff4f7833,0 8px 22px #0005}}
+#jp{position:fixed;left:14px;bottom:92px;z-index:23;width:min(92vw,360px);height:min(72svh,500px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 18px 50px #0007;overflow:hidden;border:1px solid #8883}
+.jh{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,#ff4f78,#a8324a);color:#fff}.jh img{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:cover}.jh span{font-size:.72rem;opacity:.9;flex:1}#jx{background:none!important;color:#fff!important;padding:4px 8px}
+#jm{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}.jmsg{max-width:85%;padding:8px 12px;border-radius:14px;background:#8882;white-space:pre-wrap;word-break:break-word;font-size:.92rem;line-height:1.4}
+.jmsg.u{align-self:flex-end;background:var(--a);color:#fff}body.ny .jmsg.u{color:#2a1200}.jmsg a{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:99px;background:#ff4f78;color:#fff;text-decoration:none}
+#jc{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 6px}#jc button{padding:4px 10px;font-size:.78rem;background:#8883;color:var(--ink)}
+.jf{display:flex;gap:6px;padding:8px;border-top:1px solid #8883}.jf input{margin:0;font-size:16px}body.gaming #jb,body.gaming #jp{display:none}
 </style></head><body>
 <div id="bg"></div><div id="rings"></div><div id="glow"></div><canvas id="nyc"></canvas><div id="lan"></div><div id="home" class="full"><img src="club.png" alt="iTech Broadcast logo" width="190"><h1>iTech Broadcast</h1><button data-go="user">User</button><button data-go="admin">Admin</button><div class="drift"></div></div>
 
@@ -129,7 +138,9 @@ body.ny #game.g-maze:before{background:linear-gradient(#ffffff10 1px,#0000 1px) 
 <div class="card"><h3>Content & Scriptwriting</h3>Storytelling, show concepts, and creative direction.</div>
 <div class="card"><h3>Event Management & Social Media</h3>Planning on-campus cultural/recreational events and managing <code>@itech_broadcast</code>.</div></div>
 </section>
-<section id="sug"><h2>Your Ideas Make Us Better!</h2><select id="sc"><option>Portal improvement</option><option>Next Ponagl Doodle</option><option>Next game</option></select><textarea id="sb" rows="4" maxlength="1000" placeholder="What should we make next?"></textarea><input id="so" maxlength="100" placeholder="Contact (optional)"><button id="send">Send suggestion</button><p id="sm" role="status"></p></section>
+<section id="sug"><h2>Your Ideas Make Us Better!</h2><select id="sc"><option>Portal improvement</option><option>Next Pongal doodle</option><option>Next game</option></select><textarea id="sb" rows="4" maxlength="1000" placeholder="What should we make next?"></textarea><input id="so" maxlength="100" placeholder="Contact (optional)"><button id="send">Send suggestion</button><p id="sm" role="status"></p></section>
+<button id="jb" aria-label="Chat with Jolty"><img src="jolty.png" alt="Jolty"></button>
+<div id="jp" hidden role="dialog" aria-label="Jolty chat"><div class="jh"><img src="jolty.png" alt=""><b>Jolty</b><span>iTech Broadcast assistant</span><button id="jx" aria-label="Close">✕</button></div><div id="jm" aria-live="polite"></div><div id="jc"></div><div class="jf"><input id="ji" maxlength="200" placeholder="Ask about IB, Instagram, events…" autocomplete="off"><button id="js">Send</button></div></div>
 <footer><a href="#play">Game</a> | <a href="#sug">Suggest</a> | <a href="https://instagram.com/itech_broadcast">@itech_broadcast</a><p>PSG iTech, Neelambur, Coimbatore<br>© 2026 iTech Broadcast. Developed by Team itech broadcast.</p></footer>
 </main>
 
@@ -206,11 +217,44 @@ if(m==='auto'&&s&&ms>0&&ms<=6048e5){const v=[[Math.floor(ms/864e5),'days'],[Math
 c.innerHTML='<small>Next event begins in</small><div class="u">'+v.map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><i>${x[1]}</i></div>`).join('')+'</div>'}
 else{c.innerHTML='<div class="none">No event ahead this week</div>';if(m==='auto'&&s&&ms<=0)theme()}c.hidden=false}
 setInterval(cdTick,1000);cdTick();
-function leave(){S.x=1;G.hidden=true;document.body.style.overflow='';onkeydown=null;board()}
+(()=>{const m=$('#jm'),ch=$('#jc'),inp=$('#ji'),IG='https://instagram.com/itech_broadcast';
+const add=(t,u,l)=>{const d=el('div',t,m);d.className='jmsg'+(u?' u':'');if(l){const a=el('a',l[0],d);a.href=l[1];a.target='_blank';a.rel='noopener noreferrer'}m.scrollTop=m.scrollHeight};
+const f=d=>new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});
+const evt=()=>{const ny=document.body.classList.contains('ny'),s=cfg.starts?Date.parse(cfg.starts):0,e=cfg.ends?Date.parse(cfg.ends):0;
+if(ny)return{t:'The New Year celebration is live! Play Catch the 2027 and Midnight Maze in the New Year Arcade section and check the leaderboards.'+(e?` The event ends on ${f(e)} (IST).`:'')};
+if(cfg.mode==='auto'&&s>Date.now())return{t:`Our next event starts on ${f(s)} (IST). The countdown on the home page shows the time left.`};
+return{t:'There is no event ahead this week. Follow @itech_broadcast on Instagram for announcements, and share your ideas for the next doodle and game in the suggestion box.',l:['Open Instagram',IG]}};
+const KB=[
+[['instagram','insta','follow','social'],()=>({t:'Follow us on Instagram @itech_broadcast for updates, aftermovies and event news.',l:['Open Instagram',IG]})],
+[['event','festival','celebration','theme','upcoming','doodle','happening'],evt],
+[['game','play','catch','maze','rules','score','points'],'There are two games during an event. Catch the 2027: 60 seconds, drag the basket to catch ⭐ +10, 🎆 +20, 🕒 +15, 🌟 +50 and avoid ❌ −10. Midnight Maze: 5 mazes in 3 minutes, collect all stars then reach the exit, use arrows or swipe. Stars +10, level +50, no-hint +25, hint −10, plus a time bonus. Fill your name, department and year, and tick the consent box to start. Games are open only while an event theme is active.'],
+[['leaderboard','rank','top 10','winner','position'],'Each game has its own Top 10, shown on the User page without playing. After you play, you see your own rank even if you are outside the top 10. Catch the 2027 ranks by score. Midnight Maze ranks by score, then fastest time.'],
+[['suggest','idea','feedback','improve','complain'],'Use the "Your Ideas Make Us Better!" box at the bottom of the page. Tell us your website ideas and what doodle or game you want next.'],
+[['rj','mc','anchor','host','radio','jockey'],'Radio & Anchoring (RJ / MC): live event hosting, campus interviews and interactive audio segments.'],
+[['video','edit','film','camera','aftermovie','teaser'],'Media & Video Production: cinematography, promotional teasers, event aftermovies and video editing.'],
+[['script','content','writing','storytelling'],'Content & Scriptwriting: storytelling, show concepts and creative direction.'],
+[['wing','pillar','do you do','what we do','activities'],'We have four wings: Radio & Anchoring (RJ / MC); Media & Video Production; Content & Scriptwriting; and Event Management & Social Media, which plans on-campus cultural and recreational events and manages @itech_broadcast.'],
+[['itech broadcast','the club','club','who are you','radio society','founded','history'],'iTech Broadcast is the official student-run broadcasting, digital media, and event-management club of PSG Institute of Technology and Applied Research (PSG iTech). It started as the iTech Radio Society and is now the creative heartbeat of the campus, connecting student voices, visual storytelling and live campus entertainment.'],
+[['location','where','address','campus','neelambur','coimbatore'],'We are at PSG iTech, Neelambur, Coimbatore.'],
+[['join','member','recruit','audition'],'I do not have official joining dates. Please message @itech_broadcast on Instagram to ask about joining.'],
+[['contact','email','phone','reach','dm'],()=>({t:'The best way to reach us is Instagram @itech_broadcast.',l:['Open Instagram',IG]})],
+[['coordinator','editing lead','rj lead','crew','core team','faces'],'Leadership and crew details are not published on this site yet. Please check @itech_broadcast on Instagram.'],
+[['developer','built','credit'],'Developed by Team itech broadcast.'],
+[['admin','password','login'],'The admin area is only for club coordinators, so I cannot help with it.'],
+[['hello','hi','hey','hii'],'Hi! I am Jolty ⚡ Ask me about the club, Instagram, events or the games.'],
+[['thank','thanks'],'You are welcome! 😊']];
+function ans(q){q=q.toLowerCase();let b=null,bs=0;for(const[k,a]of KB){let s=0;for(const w of k)if(w.length<4?new RegExp('\\b'+w+'\\b').test(q):q.includes(w))s++;if(s>bs){bs=s;b=a}}
+return b?(typeof b==='function'?b():{t:b}):{t:'I am not sure about that yet. I can help with iTech Broadcast, our Instagram, events, the games and the leaderboard. You can also send your question through the suggestion box at the bottom.'}}
+const send=q=>{q=q.trim();if(!q)return;add(q,1);inp.value='';setTimeout(()=>{const r=ans(q);add(r.t,0,r.l)},350)};
+['What is iTech Broadcast?','What do you do?','Instagram','Events','How to play?','Leaderboard','Location'].forEach(t=>{el('button',t,ch).onclick=()=>send(t)});
+$('#js').onclick=()=>send(inp.value);inp.onkeydown=e=>{if(e.key==='Enter')send(inp.value)};
+let first=1;$('#jb').onclick=()=>{$('#jp').hidden=!$('#jp').hidden;if(first&&!$('#jp').hidden){first=0;add('Hi, I am Jolty ⚡ the iTech Broadcast assistant. Ask me about the club, our Instagram, events or the games!')}};
+$('#jx').onclick=()=>$('#jp').hidden=true})();
+function leave(){S.x=1;document.body.classList.remove('gaming');G.hidden=true;document.body.style.overflow='';onkeydown=null;board()}
 async function finish(g,id,sc,t0){const secs=Math.round((Date.now()-t0)/1000),e=scene(g==='catch'?'Time’s up!':'Midnight Maze result');el('p',`Score ${sc} in ${secs}s`,e);const rk=el('p','',e);el('button','Back to the portal',e).onclick=leave;
 if(id){const{data,error}=await db.rpc('finish_run',{run:id,pts:sc});rk.textContent=error?'Your score could not be saved.':'Your position: '+data;$('#mine').textContent=rk.textContent}}
 async function begin(g){const n=$('#pn').value.trim(),d=$('#pd').value.trim();if(!n||!d||!$('#ok').checked)return alert('Enter your name and department, and tick the consent box.');
-S={x:0};G.hidden=false;G.className=g==='catch'?'g-catch':'g-maze';G.textContent='';document.body.style.overflow='hidden';let id=null;if(db)id=(await db.rpc('start_run',{n,d,y:+$('#py').value,g})).data;const t0=Date.now(),e=s=>finish(g,id,s,t0);g==='catch'?catchGame(e):mazeGame(e)}
+S={x:0};document.body.classList.add('gaming');G.hidden=false;G.className=g==='catch'?'g-catch':'g-maze';G.textContent='';document.body.style.overflow='hidden';let id=null;if(db)id=(await db.rpc('start_run',{n,d,y:+$('#py').value,g})).data;const t0=Date.now(),e=s=>finish(g,id,s,t0);g==='catch'?catchGame(e):mazeGame(e)}
 $('#g1').onclick=()=>begin('catch');$('#g2').onclick=()=>begin('maze');
 function catchGame(end){const c=el('canvas','',G),q=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,St=S;c.style.cssText='position:fixed;inset:0;z-index:1;touch-action:none';
 const lv=el('button','✕',G);lv.style.cssText='position:fixed;top:10px;right:10px;z-index:6';lv.onclick=leave;
