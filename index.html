@@ -126,6 +126,13 @@ header .chip{background:none!important;padding:0!important;border-radius:0!impor
 .tc h4{margin:0;font:700 .95rem 'Baloo 2',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a6b1f}body.ny .tc h4{color:#ffd98a}
 .tc h4:after{content:"";display:block;width:44px;height:2px;margin:6px auto 8px;background:linear-gradient(90deg,#0000,#d4a24c,#0000)}.tc p{margin:2px 0;font-weight:700}
 @media(prefers-reduced-motion:reduce){.ty{animation:none}.tc{opacity:1;transform:none;transition:none}}
+.r{display:flex;gap:8px;align-items:center;margin:7px 0}.r input,.r select{margin:0;flex:1;min-width:0}.r select{flex:0 0 100px;width:100px}
+.ib{flex:0 0 38px;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;line-height:1;background:#b3261e18!important;color:#b3261e!important;border:1.5px solid #b3261e66;box-shadow:none;transition:background .15s,transform .15s}
+.ib:hover{background:#b3261e!important;color:#fff!important;transform:scale(1.08)}.ib:active{transform:scale(.95)}
+.ab{min-height:0;padding:7px 16px;font-size:.85rem;font-weight:700;border-radius:99px;background:#1e7a4f18!important;color:#1e7a4f!important;border:1.5px solid #1e7a4f77;transition:background .15s}
+.ab:hover{background:#1e7a4f!important;color:#fff!important}
+body.ny .ib{color:#ff9a90!important;border-color:#ff9a9077}body.ny .ab{color:#7be0a8!important;border-color:#7be0a877}
+#clr{padding:8px 18px;font-size:.9rem;min-height:0}#tsave,#apply{padding:8px 20px;min-height:0}#ted .card{padding:12px}#panel td:last-child{width:46px;text-align:right}
 </style></head><body>
 <div id="bg"></div><div id="rings"></div><div id="glow"></div><canvas id="nyc"></canvas><div id="lan"></div><div id="home" class="full"><img src="club.png" alt="iTech Broadcast logo" width="190"><h1>iTech Broadcast</h1><button data-go="user">User</button><button data-go="admin">Admin</button><div class="drift"></div></div>
 
@@ -157,7 +164,7 @@ header .chip{background:none!important;padding:0!important;border-radius:0!impor
 <div id="change" hidden><h2>Set a new password</h2><input id="n1" type="password" placeholder="New password (10+ characters)"><input id="n2" type="password" placeholder="Confirm password"><button id="save">Save password</button></div>
 <div id="panel" hidden><button id="out">Log out</button><h2>Theme control</h2><select id="mode"><option value="auto">Automatic by dates</option><option value="standard">Force standard</option><option value="newyear">Force New Year</option></select>
 <label>New Year starts<input id="from" type="datetime-local"></label><label>New Year ends (standard theme returns 24 hours later)<input id="to" type="datetime-local"></label><button id="apply">Save theme</button>
-<h2>Team / Office bearers</h2><div id="ted"></div><button id="tadd">+ Add position</button> <button id="tsave">Save team</button><h2>Suggestions</h2><table id="sugs"></table><h2>Game entries</h2><button id="clr">Delete ALL game entries</button><table id="runs"></table></div>
+<h2>Team / Office bearers</h2><div id="ted"></div><div class="r" style="justify-content:flex-start"><button id="tadd" class="ab">＋ Add position</button><button id="tsave">Save team</button></div><h2>Suggestions</h2><table id="sugs"></table><h2>Game entries</h2><button id="clr">Delete ALL game entries</button><table id="runs"></table></div>
 <p id="am" role="alert"></p></section></main>
 <div id="game" hidden></div><canvas id="fx"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -236,11 +243,12 @@ if(pm.length&&/\bwho\b|\brole\b|\bposition\b/.test(q))return pm.slice(0,4).map(r
 async function loadTeam(){if(db){const{data}=await db.from('team').select().order('pos');if(data&&data.length)TEAM=data}renderTeam();edLoad()}
 let ED=[];
 function edLoad(){const m=new Map();TEAM.forEach(r=>{const k=r.yr+'|'+r.role;if(!m.has(k))m.set(k,{yr:r.yr,role:r.role,names:[]});m.get(k).names.push(r.name)});ED=[...m.values()];edDraw()}
-function edDraw(){const w=$('#ted');w.textContent='';ED.forEach((g,gi)=>{const c=el('div','',w);c.className='card';c.style.cssText='margin:8px 0;transform:none';const top=el('div','',c);
-const ys=el('select','',top);[1,2,3,4].forEach(n=>{el('option',YR[n]+' year',ys).value=n});ys.value=g.yr;ys.style.width='auto';ys.onchange=()=>g.yr=+ys.value;
-const ri=el('input','',top);ri.value=g.role;ri.placeholder='Position';ri.maxLength=60;ri.oninput=()=>g.role=ri.value;el('button','✕ position',top).onclick=()=>{ED.splice(gi,1);edDraw()};
-g.names.forEach((n,ni)=>{const row=el('div','',c),i=el('input','',row);i.value=n;i.placeholder=(g.role||'Position')+' '+(ni+1);i.maxLength=60;i.oninput=()=>g.names[ni]=i.value;el('button','✕',row).onclick=()=>{g.names.splice(ni,1);edDraw()}});
-el('button','+ Person',c).onclick=()=>{g.names.push('');edDraw()}})}
+const ibtn=(pr,t,g='🗑')=>{const b=el('button',g,pr);b.className='ib';b.title=t;b.setAttribute('aria-label',t);return b},abtn=(pr,t,x)=>{const b=el('button',x,pr);b.className='ab';b.title=t;return b};
+function edDraw(){const w=$('#ted');w.textContent='';ED.forEach((g,gi)=>{const c=el('div','',w);c.className='card';c.style.cssText='margin:10px 0;transform:none';
+const top=el('div','',c);top.className='r';const ys=el('select','',top);[1,2,3,4].forEach(n=>{el('option',YR[n]+' year',ys).value=n});ys.value=g.yr;ys.onchange=()=>g.yr=+ys.value;
+const ri=el('input','',top);ri.value=g.role;ri.placeholder='Position';ri.maxLength=60;ri.style.fontWeight='700';ri.oninput=()=>g.role=ri.value;ibtn(top,'Remove this position').onclick=()=>{ED.splice(gi,1);edDraw()};
+g.names.forEach((n,ni)=>{const row=el('div','',c);row.className='r';const i=el('input','',row);i.value=n;i.placeholder=(g.role||'Position')+' '+(ni+1);i.maxLength=60;i.oninput=()=>g.names[ni]=i.value;ibtn(row,'Remove this person','✕').onclick=()=>{g.names.splice(ni,1);edDraw()}});
+abtn(c,'Add a person to this position','＋ Person').onclick=()=>{g.names.push('');edDraw()}})}
 $('#tadd').onclick=()=>{ED.push({yr:3,role:'',names:['']});edDraw()};
 $('#tsave').onclick=async()=>{if(!db)return;const rows=[];let pos=0;for(const g of ED){const role=g.role.trim();if(!role)continue;for(const n of g.names){const nm=n.trim();if(nm)rows.push({yr:g.yr,role,name:nm,pos:pos++})}}
 const old=(await db.from('team').select('id')).data||[],{error}=await db.from('team').insert(rows);if(error)return msg(error.message);
@@ -323,7 +331,7 @@ const msg=t=>$('#am').textContent=t,step=v=>['login','change','panel'].forEach(i
 const local=d=>new Date(Date.parse(d)+198e5).toISOString().slice(0,16);
 async function panel(){step('panel');await loadTeam();const{data}=await db.from('settings').select().single();cfg=data;$('#mode').value=data.mode;$('#from').value=local(data.starts);$('#to').value=local(data.ends);
 for(const[tb,sel,cols]of[['suggestions','#sugs',['cat','body','contact']],['runs','#runs',['name','dept','year','score','secs']]]){const t=$(sel);t.textContent='';
-const{data:rows}=await db.from(tb).select().order('at',{ascending:false}).limit(200);(rows||[]).forEach(r=>{const tr=el('tr','',t);cols.forEach(c=>el('td',r[c]??'',tr));el('button','Delete',el('td','',tr)).onclick=async()=>{await db.from(tb).delete().eq('id',r.id);panel()}})}}
+const{data:rows}=await db.from(tb).select().order('at',{ascending:false}).limit(200);(rows||[]).forEach(r=>{const tr=el('tr','',t);cols.forEach(c=>el('td',r[c]??'',tr));ibtn(el('td','',tr),'Delete this entry').onclick=async()=>{await db.from(tb).delete().eq('id',r.id);panel()}})}}
 $('#in').onclick=async()=>{if(!db)return msg('Connect Supabase in config.js first.');
 const{data,error}=await db.auth.signInWithPassword({email:$('#au').value.trim()+'@itechbroadcast.local',password:$('#ap').value});$('#ap').value='';if(error)return msg('Wrong username or password.');
 const{data:a}=await db.from('admins').select().eq('uid',data.user.id).single();if(!a)return msg('Not an administrator.');msg('');a.changed?panel():step('change')};
