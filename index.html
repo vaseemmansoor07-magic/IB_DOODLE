@@ -43,14 +43,10 @@ table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px solid
 .moon{background:radial-gradient(circle at 35% 35%,#fffdf0,#f1e3a8 60%,#c9b878)}
 @media(prefers-reduced-motion:reduce){#fx,.gift{animation:none;display:none}}
 .flip{display:inline-block;transform:scaleX(-1)}
-.tree{position:absolute;bottom:20px;width:clamp(60px,13vw,160px);pointer-events:none;display:none;filter:drop-shadow(0 12px 10px #0007)}
-.xmas .tree{display:block}#game .tree{position:fixed;z-index:0}#game .full{z-index:1}.tree.l{left:2%}.tree.r{right:2%}
-.tree circle{animation:tw 1s infinite alternate}.tree circle:nth-of-type(2n){animation-delay:.5s}
 #game:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(#fff 1px,#0000 2px) 0 0/70px 90px,linear-gradient(115deg,#0000 30%,#f288a955 45%,#7dffd433 55%,#0000 70%);background-size:70px 90px,250% 100%;animation:aurora 8s ease-in-out infinite alternate}
 @keyframes aurora{to{background-position:30px 20px,100% 0}}
 .comet{position:fixed;top:8%;left:-10%;width:120px;height:2px;pointer-events:none;background:linear-gradient(90deg,#0000,#fff);animation:comet 5s ease-in infinite}
 @keyframes comet{0%{transform:translate(0,0) rotate(15deg)}30%,100%{transform:translate(130vw,35vw) rotate(15deg)}}
-@media(prefers-reduced-motion:reduce){.comet,#game:before,.tree circle{animation:none}.comet{display:none}}
 html:not(.ready) body>*:not(#ld){visibility:hidden}#ld{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#f8efdc}html.ready #ld{display:none}#ld img{width:84px;height:84px;border-radius:50%;animation:jp 1.6s infinite}body{transition:opacity .5s}
 #bg{position:fixed;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(var(--c,8),1fr);align-content:start;overflow:hidden;background:#eceef2}
 .t{aspect-ratio:1;position:relative;background:linear-gradient(135deg,#fff,#eef0f4);animation:lift var(--d) ease-in-out infinite alternate}
@@ -191,11 +187,9 @@ async function board(){for(const[g,id]of[['catch','#top1'],['maze','#top2']]){co
 const{data}=await db.rpc('top10',{g});(data||[]).forEach(r=>{const tr=el('tr','',t);[r.pos,r.name,r.dept,'Year '+r.year,r.score,r.secs+' s'].forEach(v=>el('td',v,tr))})}}
 const CATS={Toys:'🪀 spinning top',Books:'📚 story book','Art and craft':'🎨 paint set','Sports':'⚽ football','Music':'🎸 guitar','Educational games':'🌍 map game',Puzzles:'🧩 jigsaw','Soft toys':'🧸 teddy bear','Science':'🔬 microscope','Building sets':'🧱 block set'};
 const KIDS='Anu Ravi Meena Arjun Diya Kavin Sara Vikram Nila Joel Asha Imran Priya Dev Lina Kiran Tara Rahul Mira Sanjay Isha Farhan Divya Nikhil Riya Ashwin Zoya Hari Pooja Aadhi Neha Surya Ammu Varun Leela'.split(' ');
-function trees(at){for(const side of['l','r']){const t=el('div','',at);t.className='tree '+side;t.innerHTML='<svg viewBox="0 0 100 140"><path fill="#6b3b22" d="M43 115h14v22H43z"/><path fill="#14543c" d="M50 70 96 120H4z"/><path fill="#1c6e4d" d="M50 42 86 92H14z"/><path fill="#258a60" d="M50 16 76 62H24z"/><path fill="#fff" d="M50 16 62 37 50 32 38 37z"/><path fill="#ffd76a" d="m50 2 4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z"/>'+[[40,52],[62,58],[34,80],[56,76],[70,88],[22,112],[46,104],[68,112],[84,115]].map((c,i)=>`<circle cx="${c[0]}" cy="${c[1]}" r="4" fill="${['#ff5c8a','#ffd76a','#8fd8ff'][i%3]}"/>`).join('')+'</svg>'}}
-trees($('#user>.full'));
 function burst(x,y){for(let i=0;i<14;i++){const e=el('span',['✨','⭐','❄','🎁'][i%4],G);e.style.cssText=`position:fixed;left:${x}px;top:${y}px;pointer-events:none;z-index:2;font-size:1.4rem`;const a=i/14*6.28;e.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*120}px,${Math.sin(a)*120}px) rotate(200deg)`,opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>e.remove()}}
 const G=$('#game'),wait=ms=>new Promise(r=>setTimeout(r,ms)),mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
-function scene(title){G.textContent='';const d=el('div','',G);d.className='full';el('h2',title,d);trees(G);el('i','',G).className='comet';return d}
+function scene(title){G.textContent='';const d=el('div','',G);d.className='full';el('h2',title,d);el('i','',G).className='comet';return d}
 let S={x:0};
 (()=>{const rg=$('#rings');[12,20,28,36,44].forEach((r,i)=>{const e=el('i','',rg);e.className='rg';e.style.cssText=`--r:calc(${r}*var(--u));animation-delay:-${i*2}s`});
 const gl=$('#glow');for(let i=0;i<(innerWidth<600?14:26);i++){const e=el('i','',gl),s=24+Math.random()*80;e.className='bk';e.style.cssText=`--s:${s}px;--c:${['#ffc85a','#5ac8ff','#4a82ff','#ffe9a8'][i%4]};--t:${8+Math.random()*10}s;--dx:${Math.random()*60-30}px;--dy:${Math.random()*60-30}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:-${Math.random()*10}s`}
