@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iTech Broadcast</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-<style>
+<script>setTimeout(function(){document.documentElement.classList.add('ready')},3500)</script><style>
 :root{--a:#a8324a;--b:#e75d8a;--bg:#fff0f4;--card:#fff;--ink:#3d0f1e}
 body.xmas{--a:#b12f4c;--b:#f288a9;--bg:#2a0d1a;--card:#46182b;--ink:#fff1f5}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Nunito,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
@@ -119,6 +119,13 @@ header .chip{background:none!important;padding:0!important;border-radius:0!impor
 .jmsg.u{align-self:flex-end;background:var(--a);color:#fff}body.ny .jmsg.u{color:#2a1200}.jmsg a{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:99px;background:#ff4f78;color:#fff;text-decoration:none}
 #jc{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 6px}#jc button{padding:4px 10px;font-size:.78rem;background:#8883;color:var(--ink)}
 .jf{display:flex;gap:6px;padding:8px;border-top:1px solid #8883}.jf input{margin:0;font-size:16px}body.gaming #jb,body.gaming #jp{display:none}
+.ty{text-align:center;margin:28px 0 12px;font:800 clamp(1.5rem,5vw,2.3rem)/1.2 'Baloo 2',sans-serif;background:linear-gradient(90deg,#b8791d,#f6d57a,#b8791d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 0 8px #d4a24c55)}
+@keyframes shine{to{background-position:200% 0}}
+.tc{text-align:center;opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s,box-shadow .3s}.tc.in{opacity:1;transform:none}
+.tc.in:hover{transform:perspective(700px) rotateX(6deg) translateY(-6px);box-shadow:0 0 26px #d4a24c88}
+.tc h4{margin:0;font:700 .95rem 'Baloo 2',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a6b1f}body.ny .tc h4{color:#ffd98a}
+.tc h4:after{content:"";display:block;width:44px;height:2px;margin:6px auto 8px;background:linear-gradient(90deg,#0000,#d4a24c,#0000)}.tc p{margin:2px 0;font-weight:700}
+@media(prefers-reduced-motion:reduce){.ty{animation:none}.tc{opacity:1;transform:none;transition:none}}
 </style></head><body>
 <div id="bg"></div><div id="rings"></div><div id="glow"></div><canvas id="nyc"></canvas><div id="lan"></div><div id="home" class="full"><img src="club.png" alt="iTech Broadcast logo" width="190"><h1>iTech Broadcast</h1><button data-go="user">User</button><button data-go="admin">Admin</button><div class="drift"></div></div>
 
@@ -138,7 +145,7 @@ header .chip{background:none!important;padding:0!important;border-radius:0!impor
 <div class="card"><h3>Content & Scriptwriting</h3>Storytelling, show concepts, and creative direction.</div>
 <div class="card"><h3>Event Management & Social Media</h3>Planning on-campus cultural/recreational events and managing <code>@itech_broadcast</code>.</div></div>
 </section>
-<section id="sug"><h2>Your Ideas Make Us Better!</h2><select id="sc"><option>Portal improvement</option><option>Next Pongal doodle</option><option>Next game</option></select><textarea id="sb" rows="4" maxlength="1000" placeholder="What should we make next?"></textarea><input id="so" maxlength="100" placeholder="Contact (optional)"><button id="send">Send suggestion</button><p id="sm" role="status"></p></section>
+<section id="teamsec"><h2>Our Office Bearers</h2><div id="team"></div></section><section id="sug"><h2>Your Ideas Make Us Better!</h2><select id="sc"><option>Portal improvement</option><option>Next Pongal doodle</option><option>Next game</option></select><textarea id="sb" rows="4" maxlength="1000" placeholder="What should we make next?"></textarea><input id="so" maxlength="100" placeholder="Contact (optional)"><button id="send">Send suggestion</button><p id="sm" role="status"></p></section>
 <button id="jb" aria-label="Chat with Jolty"><img src="jolty.png" alt="Jolty"></button>
 <div id="jp" hidden role="dialog" aria-label="Jolty chat"><div class="jh"><img src="jolty.png" alt=""><b>Jolty</b><span>iTech Broadcast assistant</span><button id="jx" aria-label="Close">✕</button></div><div id="jm" aria-live="polite"></div><div id="jc"></div><div class="jf"><input id="ji" maxlength="200" placeholder="Ask about IB, Instagram, events…" autocomplete="off"><button id="js">Send</button></div></div>
 <footer><a href="#play">Game</a> | <a href="#sug">Suggest</a> | <a href="https://instagram.com/itech_broadcast">@itech_broadcast</a><p>PSG iTech, Neelambur, Coimbatore<br>© 2026 iTech Broadcast. Developed by Team itech broadcast.</p></footer>
@@ -150,14 +157,14 @@ header .chip{background:none!important;padding:0!important;border-radius:0!impor
 <div id="change" hidden><h2>Set a new password</h2><input id="n1" type="password" placeholder="New password (10+ characters)"><input id="n2" type="password" placeholder="Confirm password"><button id="save">Save password</button></div>
 <div id="panel" hidden><button id="out">Log out</button><h2>Theme control</h2><select id="mode"><option value="auto">Automatic by dates</option><option value="standard">Force standard</option><option value="newyear">Force New Year</option></select>
 <label>New Year starts<input id="from" type="datetime-local"></label><label>New Year ends (standard theme returns 24 hours later)<input id="to" type="datetime-local"></label><button id="apply">Save theme</button>
-<h2>Suggestions</h2><table id="sugs"></table><h2>Game entries</h2><button id="clr">Delete ALL game entries</button><table id="runs"></table></div>
+<h2>Team / Office bearers</h2><div id="ted"></div><button id="tadd">+ Add position</button> <button id="tsave">Save team</button><h2>Suggestions</h2><table id="sugs"></table><h2>Game entries</h2><button id="clr">Delete ALL game entries</button><table id="runs"></table></div>
 <p id="am" role="alert"></p></section></main>
 <div id="game" hidden></div><canvas id="fx"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s);
-const db=CFG.url?supabase.createClient(CFG.url,CFG.key,{auth:{storage:sessionStorage}}):null;
+const db=(window.CFG&&CFG.url&&window.supabase)?supabase.createClient(CFG.url,CFG.key,{auth:{storage:sessionStorage}}):null;
 const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent&&parent.append(e);return e};
 function go(v){for(const i of['home','user','admin'])$('#'+i).hidden=i!==v;scrollTo(0,0);if(v==='user'){board();onscroll();if(document.body.classList.contains('ny')&&!window.auto){window.auto=1;setTimeout(launch,900)}}}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -212,6 +219,33 @@ rockets.forEach(r=>r.draw());bursts.forEach(b=>b.draw());
 confetti.forEach(c=>{ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.rot);ctx.globalAlpha=c.alpha;ctx.fillStyle=c.color;ctx.shadowBlur=M?0:5;ctx.shadowColor=c.color;const f=Math.max(.7,Math.abs(Math.cos(c.rot*1.7+c.phase))*c.w);ctx.fillRect(-f/2,-c.h/2,f,c.h);ctx.restore()});ctx.globalAlpha=1;ctx.shadowBlur=0}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;if(document.body.classList.contains('ny')&&$('#game').hidden){update(dt);render()}requestAnimationFrame(frame)}
 resize();[350,1100,1900].forEach(t=>setTimeout(()=>rockets.push(new Rocket()),t));requestAnimationFrame(frame)})();
+const T=(yr,role,...n)=>n.map(name=>({yr,role,name})),YR=['','1st','2nd','3rd','4th'];
+let TEAM=[...T(3,'President','Karthika A'),...T(3,'Secretary','Hyfa F'),...T(3,'Club Coordinator','Tarini A'),...T(3,'Management Lead','Amala Arlyn A','Asvika J'),...T(3,'Photography Lead','Naveenkumar'),...T(3,'Editing Lead','Mohamed Vaseem Mansoor M'),
+...T(2,'Vice President','Mithul Pranav','Thirunavukkarasu M'),...T(2,'Joint Secretary','Arthi K','Haritha Shrie V','Uma Varshini E R'),...T(2,'Event Manager','Pragathi R','Vignesh J'),...T(2,'Treasurer','Varssudha J Y'),...T(2,'Editing Co Lead','Hrithic Kanna M K'),...T(2,'Social Media Lead','Ashmitha G'),...T(2,'Photography Co Lead','Rubesh S K')];
+function renderTeam(){const w=$('#team');w.textContent='';const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15}):null;
+for(const y of[...new Set(TEAM.map(r=>r.yr))].sort((a,b)=>b-a)){el('h3',(YR[y]||y)+' Year Office Bearers',w).className='ty';const g=el('div','',w);g.className='grid';
+for(const ro of[...new Set(TEAM.filter(r=>r.yr===y).map(r=>r.role))]){const c=el('div','',g);c.className='card tc';el('h4',ro,c);TEAM.filter(r=>r.yr===y&&r.role===ro).forEach(r=>el('p',r.name,c));io?io.observe(c):c.classList.add('in')}}}
+function teamAns(q){const L=s=>s.toLowerCase(),yl=y=>(YR[y]||y)+' year',ls=y=>{const rs=[...new Set(TEAM.filter(r=>r.yr===y).map(r=>r.role))];return yl(y)+': '+rs.map(r=>r+' – '+TEAM.filter(x=>x.yr===y&&x.role===r).map(x=>x.name).join(', ')).join('; ')};
+const ys=[...new Set(TEAM.map(r=>r.yr))].sort((a,b)=>b-a),ym=q.match(/\b([1-4])(?:st|nd|rd|th)\s*year/);
+if(ym&&ys.includes(+ym[1]))return ls(+ym[1]);
+if(/\b(office bearers?|leadership|core team|crew|team members?|who runs|who leads)\b/.test(q))return ys.map(ls).join('\n');
+const rs=[...new Set(TEAM.map(r=>L(r.role)))].filter(r=>q.includes(r)),keep=rs.filter(r=>!rs.some(o=>o!==r&&o.includes(r)));
+if(keep.length)return keep.map(r=>{const m=TEAM.filter(x=>L(x.role)===r);return m[0].role+': '+m.map(x=>x.name+' ('+yl(x.yr)+')').join(', ')}).join('\n');
+const w=q.split(/\W+/),pm=TEAM.filter(r=>{const f=L(r.name);return q.includes(f)||f.split(' ').some(t=>t.length>3&&w.includes(t))});
+if(pm.length&&/\bwho\b|\brole\b|\bposition\b/.test(q))return pm.slice(0,4).map(r=>r.name+' is the '+r.role+' ('+yl(r.yr)+').').join('\n');return''}
+async function loadTeam(){if(db){const{data}=await db.from('team').select().order('pos');if(data&&data.length)TEAM=data}renderTeam();edLoad()}
+let ED=[];
+function edLoad(){const m=new Map();TEAM.forEach(r=>{const k=r.yr+'|'+r.role;if(!m.has(k))m.set(k,{yr:r.yr,role:r.role,names:[]});m.get(k).names.push(r.name)});ED=[...m.values()];edDraw()}
+function edDraw(){const w=$('#ted');w.textContent='';ED.forEach((g,gi)=>{const c=el('div','',w);c.className='card';c.style.cssText='margin:8px 0;transform:none';const top=el('div','',c);
+const ys=el('select','',top);[1,2,3,4].forEach(n=>{el('option',YR[n]+' year',ys).value=n});ys.value=g.yr;ys.style.width='auto';ys.onchange=()=>g.yr=+ys.value;
+const ri=el('input','',top);ri.value=g.role;ri.placeholder='Position';ri.maxLength=60;ri.oninput=()=>g.role=ri.value;el('button','✕ position',top).onclick=()=>{ED.splice(gi,1);edDraw()};
+g.names.forEach((n,ni)=>{const row=el('div','',c),i=el('input','',row);i.value=n;i.placeholder=(g.role||'Position')+' '+(ni+1);i.maxLength=60;i.oninput=()=>g.names[ni]=i.value;el('button','✕',row).onclick=()=>{g.names.splice(ni,1);edDraw()}});
+el('button','+ Person',c).onclick=()=>{g.names.push('');edDraw()}})}
+$('#tadd').onclick=()=>{ED.push({yr:3,role:'',names:['']});edDraw()};
+$('#tsave').onclick=async()=>{if(!db)return;const rows=[];let pos=0;for(const g of ED){const role=g.role.trim();if(!role)continue;for(const n of g.names){const nm=n.trim();if(nm)rows.push({yr:g.yr,role,name:nm,pos:pos++})}}
+const old=(await db.from('team').select('id')).data||[],{error}=await db.from('team').insert(rows);if(error)return msg(error.message);
+if(old.length)await db.from('team').delete().in('id',old.map(r=>r.id));msg('Team saved.');await loadTeam()};
+loadTeam();
 function cdTick(){if(document.body.classList.contains('ny'))return;const c=$('#cd'),n=Date.now(),s=cfg.starts?Date.parse(cfg.starts):0,m=new URLSearchParams(location.search).get('theme')||cfg.mode,ms=s-n;
 if(m==='auto'&&s&&ms>0&&ms<=6048e5){const v=[[Math.floor(ms/864e5),'days'],[Math.floor(ms%864e5/36e5),'hours'],[Math.floor(ms%36e5/6e4),'min'],[Math.floor(ms%6e4/1e3),'sec']];
 c.innerHTML='<small>Next event begins in</small><div class="u">'+v.map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><i>${x[1]}</i></div>`).join('')+'</div>'}
@@ -238,15 +272,14 @@ const KB=[
 [['location','where','address','campus','neelambur','coimbatore'],'We are at PSG iTech, Neelambur, Coimbatore.'],
 [['join','member','recruit','audition'],'I do not have official joining dates. Please message @itech_broadcast on Instagram to ask about joining.'],
 [['contact','email','phone','reach','dm'],()=>({t:'The best way to reach us is Instagram @itech_broadcast.',l:['Open Instagram',IG]})],
-[['coordinator','editing lead','rj lead','crew','core team','faces'],'Leadership and crew details are not published on this site yet. Please check @itech_broadcast on Instagram.'],
 [['developer','built','credit'],'Developed by Team itech broadcast.'],
 [['admin','password','login'],'The admin area is only for club coordinators, so I cannot help with it.'],
 [['hello','hi','hey','hii'],'Hi! I am Jolty ⚡ Ask me about the club, Instagram, events or the games.'],
 [['thank','thanks'],'You are welcome! 😊']];
-function ans(q){q=q.toLowerCase();let b=null,bs=0;for(const[k,a]of KB){let s=0;for(const w of k)if(w.length<4?new RegExp('\\b'+w+'\\b').test(q):q.includes(w))s++;if(s>bs){bs=s;b=a}}
+function ans(q){q=q.toLowerCase();const tm=teamAns(q);if(tm)return{t:tm};let b=null,bs=0;for(const[k,a]of KB){let s=0;for(const w of k)if(w.length<4?new RegExp('\\b'+w+'\\b').test(q):q.includes(w))s++;if(s>bs){bs=s;b=a}}
 return b?(typeof b==='function'?b():{t:b}):{t:'I am not sure about that yet. I can help with iTech Broadcast, our Instagram, events, the games and the leaderboard. You can also send your question through the suggestion box at the bottom.'}}
 const send=q=>{q=q.trim();if(!q)return;add(q,1);inp.value='';setTimeout(()=>{const r=ans(q);add(r.t,0,r.l)},350)};
-['What is iTech Broadcast?','What do you do?','Instagram','Events','How to play?','Leaderboard','Location'].forEach(t=>{el('button',t,ch).onclick=()=>send(t)});
+['What is iTech Broadcast?','What do you do?','Instagram','Events','How to play?','Leaderboard','Location','Who leads the club?'].forEach(t=>{el('button',t,ch).onclick=()=>send(t)});
 $('#js').onclick=()=>send(inp.value);inp.onkeydown=e=>{if(e.key==='Enter')send(inp.value)};
 let first=1;$('#jb').onclick=()=>{$('#jp').hidden=!$('#jp').hidden;if(first&&!$('#jp').hidden){first=0;add('Hi, I am Jolty ⚡ the iTech Broadcast assistant. Ask me about the club, our Instagram, events or the games!')}};
 $('#jx').onclick=()=>$('#jp').hidden=true})();
@@ -288,7 +321,7 @@ const{error}=await db.from('suggestions').insert({cat:$('#sc').value,body,contac
 
 const msg=t=>$('#am').textContent=t,step=v=>['login','change','panel'].forEach(i=>$('#'+i).hidden=i!==v);
 const local=d=>new Date(Date.parse(d)+198e5).toISOString().slice(0,16);
-async function panel(){step('panel');const{data}=await db.from('settings').select().single();cfg=data;$('#mode').value=data.mode;$('#from').value=local(data.starts);$('#to').value=local(data.ends);
+async function panel(){step('panel');await loadTeam();const{data}=await db.from('settings').select().single();cfg=data;$('#mode').value=data.mode;$('#from').value=local(data.starts);$('#to').value=local(data.ends);
 for(const[tb,sel,cols]of[['suggestions','#sugs',['cat','body','contact']],['runs','#runs',['name','dept','year','score','secs']]]){const t=$(sel);t.textContent='';
 const{data:rows}=await db.from(tb).select().order('at',{ascending:false}).limit(200);(rows||[]).forEach(r=>{const tr=el('tr','',t);cols.forEach(c=>el('td',r[c]??'',tr));el('button','Delete',el('td','',tr)).onclick=async()=>{await db.from(tb).delete().eq('id',r.id);panel()}})}}
 $('#in').onclick=async()=>{if(!db)return msg('Connect Supabase in config.js first.');
