@@ -51,7 +51,7 @@ table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px solid
 .comet{position:fixed;top:8%;left:-10%;width:120px;height:2px;pointer-events:none;background:linear-gradient(90deg,#0000,#fff);animation:comet 5s ease-in infinite}
 @keyframes comet{0%{transform:translate(0,0) rotate(15deg)}30%,100%{transform:translate(130vw,35vw) rotate(15deg)}}
 @media(prefers-reduced-motion:reduce){.comet,#game:before,.tree circle{animation:none}.comet{display:none}}
-html:not(.ready) body{opacity:0}body{transition:opacity .5s}
+html:not(.ready) body>*:not(#ld){visibility:hidden}#ld{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#f8efdc}html.ready #ld{display:none}#ld img{width:84px;height:84px;border-radius:50%;animation:jp 1.6s infinite}body{transition:opacity .5s}
 #bg{position:fixed;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(var(--c,8),1fr);align-content:start;overflow:hidden;background:#eceef2}
 .t{aspect-ratio:1;position:relative;background:linear-gradient(135deg,#fff,#eef0f4);animation:lift var(--d) ease-in-out infinite alternate}
 .t:after{content:"";position:absolute;inset:0;box-shadow:9px 9px 16px #0003;opacity:0;animation:sh var(--d) ease-in-out infinite alternate;animation-delay:inherit}
@@ -134,7 +134,7 @@ header .chip{background:none!important;padding:0!important;border-radius:0!impor
 body.ny .ib{color:#ff9a90!important;border-color:#ff9a9077}body.ny .ab{color:#7be0a8!important;border-color:#7be0a877}
 #clr{padding:8px 18px;font-size:.9rem;min-height:0}#tsave,#apply{padding:8px 20px;min-height:0}#ted .card{padding:12px}#panel td:last-child{width:46px;text-align:right}
 </style></head><body>
-<div id="bg"></div><div id="rings"></div><div id="glow"></div><canvas id="nyc"></canvas><div id="lan"></div><div id="home" class="full"><img src="club.png" alt="iTech Broadcast logo" width="190"><h1>iTech Broadcast</h1><button data-go="user">User</button><button data-go="admin">Admin</button><div class="drift"></div></div>
+<div id="ld"><img src="jolty.png" alt=""></div><div id="bg"></div><div id="rings"></div><div id="glow"></div><canvas id="nyc"></canvas><div id="lan"></div><div id="home" class="full"><img src="club.png" alt="iTech Broadcast logo" width="190"><h1>iTech Broadcast</h1><button data-go="user">User</button><button data-go="admin">Admin</button><div class="drift"></div></div>
 
 <main id="user" hidden>
 <header><img class="chip" src="college.png" alt="PSG iTech logo"><div id="mini" class="art"></div><img src="club.png" alt=""><button data-go="home">Exit</button></header>
@@ -177,12 +177,15 @@ function go(v){for(const i of['home','user','admin'])$('#'+i).hidden=i!==v;scrol
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 onscroll=()=>{const p=Math.min(1,scrollY/(innerHeight*.6));$('#big').style.cssText=`transform:scale(${1-p*.6});opacity:${1-p}`;$('#mini').style.opacity=p};
 
-let cfg=db?{mode:'auto'}:{mode:'auto',starts:'2026-12-28T00:00:00+05:30',ends:'2027-01-01T23:59:00+05:30'};
-function theme(){const n=Date.now(),m=new URLSearchParams(location.search).get('theme')||cfg.mode,w=(a,b)=>a&&n>=Date.parse(a)&&n<=Date.parse(b)+864e5;
-const y=m==='newyear'||m==='christmas'||m==='auto'&&w(cfg.starts,cfg.ends);document.body.classList.toggle('ny',y);for(const i of['greet','play','lb'])$('#'+i).hidden=!y;$('#greet').textContent='Happy New Year 2027!'}
+let OFF=0,revealed=0,cached=false,cfg={mode:'auto'};const NOW=()=>Date.now()+OFF;try{const c=JSON.parse(localStorage.getItem('ib_cfg')||'null');if(c&&c.cfg){cfg=c.cfg;OFF=c.off||0;cached=true}}catch(e){}
+function theme(){const n=NOW(),m=new URLSearchParams(location.search).get('theme')||cfg.mode,w=(a,b)=>!!a&&!!b&&n>=Date.parse(a)&&n<=Date.parse(b)+864e5;
+const y=m==='newyear'||m==='christmas'||(m==='auto'&&w(cfg.starts,cfg.ends));
+const ap=()=>{document.body.classList.toggle('ny',y);for(const i of['greet','play','lb'])$('#'+i).hidden=!y;$('#greet').textContent='Happy New Year 2027!'};
+if(revealed&&document.body.classList.contains('ny')!==y){const b=document.body;b.style.opacity=0;setTimeout(()=>{ap();b.style.opacity=''},400)}else ap()}
 theme();setInterval(()=>{if($('#game').hidden)theme()},6e4);
-const show=()=>document.documentElement.classList.add('ready');setTimeout(show,2500);
-db?db.from('settings').select().single().then(({data})=>{if(data){cfg=data;theme()}show()},show):show();
+const show=()=>{revealed=1;document.documentElement.classList.add('ready')};
+if(cached||!db)show();else setTimeout(show,1800);
+if(db)Promise.all([db.from('settings').select().single(),db.rpc('server_time')]).then(([s,t])=>{if(s.data){cfg=s.data;if(t&&t.data)OFF=Date.parse(t.data)-Date.now();try{localStorage.setItem('ib_cfg',JSON.stringify({cfg,off:OFF}))}catch(e){}theme()}show()}).catch(show);
 
 async function board(){for(const[g,id]of[['catch','#top1'],['maze','#top2']]){const t=$(id);t.textContent='';if(!db){el('caption','Opens once the server is connected.',t);continue}
 const{data}=await db.rpc('top10',{g});(data||[]).forEach(r=>{const tr=el('tr','',t);[r.pos,r.name,r.dept,'Year '+r.year,r.score,r.secs+' s'].forEach(v=>el('td',v,tr))})}}
@@ -254,7 +257,7 @@ $('#tsave').onclick=async()=>{if(!db)return;const rows=[];let pos=0;for(const g 
 const old=(await db.from('team').select('id')).data||[],{error}=await db.from('team').insert(rows);if(error)return msg(error.message);
 if(old.length)await db.from('team').delete().in('id',old.map(r=>r.id));msg('Team saved.');await loadTeam()};
 loadTeam();
-function cdTick(){if(document.body.classList.contains('ny'))return;const c=$('#cd'),n=Date.now(),s=cfg.starts?Date.parse(cfg.starts):0,m=new URLSearchParams(location.search).get('theme')||cfg.mode,ms=s-n;
+function cdTick(){if(document.body.classList.contains('ny'))return;const c=$('#cd'),n=NOW(),s=cfg.starts?Date.parse(cfg.starts):0,m=new URLSearchParams(location.search).get('theme')||cfg.mode,ms=s-n;
 if(m==='auto'&&s&&ms>0&&ms<=6048e5){const v=[[Math.floor(ms/864e5),'days'],[Math.floor(ms%864e5/36e5),'hours'],[Math.floor(ms%36e5/6e4),'min'],[Math.floor(ms%6e4/1e3),'sec']];
 c.innerHTML='<small>Next event begins in</small><div class="u">'+v.map(x=>`<div><b>${String(x[0]).padStart(2,'0')}</b><i>${x[1]}</i></div>`).join('')+'</div>'}
 else{c.innerHTML='<div class="none">No event ahead this week</div>';if(m==='auto'&&s&&ms<=0)theme()}c.hidden=false}
@@ -264,7 +267,7 @@ const add=(t,u,l)=>{const d=el('div',t,m);d.className='jmsg'+(u?' u':'');if(l){c
 const f=d=>new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});
 const evt=()=>{const ny=document.body.classList.contains('ny'),s=cfg.starts?Date.parse(cfg.starts):0,e=cfg.ends?Date.parse(cfg.ends):0;
 if(ny)return{t:'The New Year celebration is live! Play Catch the 2027 and Midnight Maze in the New Year Arcade section and check the leaderboards.'+(e?` The event ends on ${f(e)} (IST).`:'')};
-if(cfg.mode==='auto'&&s>Date.now())return{t:`Our next event starts on ${f(s)} (IST). The countdown on the home page shows the time left.`};
+if(cfg.mode==='auto'&&s>NOW())return{t:`Our next event starts on ${f(s)} (IST). The countdown on the home page shows the time left.`};
 return{t:'There is no event ahead this week. Follow @itech_broadcast on Instagram for announcements, and share your ideas for the next doodle and game in the suggestion box.',l:['Open Instagram',IG]}};
 const KB=[
 [['instagram','insta','follow','social'],()=>({t:'Follow us on Instagram @itech_broadcast for updates, aftermovies and event news.',l:['Open Instagram',IG]})],
